@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# GitHub Wiki — Busca de Repositórios
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicação simples em React que permite buscar repositórios públicos no GitHub pelo formato `owner/repo`, listar os resultados adicionados localmente e removê-los.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+- Buscar um repositório pelo input no formato `owner/repo` (ex: `facebook/react`).
+- Verificar formato e evitar requisições vazias.
+- Evitar adição de repositórios duplicados na lista.
+- Exibir nome, nome completo e link para o repositório no GitHub.
+- Remover repositórios adicionados localmente.
+- Estilo global aplicado via `styled-components`.
 
-### `npm start`
+## Como funciona (técnico)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- A camada de requisição usa `axios` com `baseURL: https://api.github.com` (arquivo `src/services/api.js`).
+- Ao clicar em "Remover" o item é removido do estado local (não há persistência).
+- O componente de estilos globais (`src/styles.js`) exporta um componente criado por `createGlobalStyle` do `styled-components`; importe-o e renderize como `<GlobalStyle />` no root.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Como executar
 
-### `npm test`
+1. Instale dependências:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```powershell
+npm install
+```
 
-### `npm run build`
+2. Inicie o servidor de desenvolvimento:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Abra http://localhost:3000 no navegador.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Uso
 
-### `npm run eject`
+- No campo de busca digite `owner/repo` (ex: `torvalds/linux`) e clique em Buscar.
+- Se o repositório existir, ele será adicionado à lista abaixo do input.
+- Clique em "Ver Repositório" para abrir no GitHub em uma nova aba.
+- Clique em "Remover" para excluir o item da lista local.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Erros e comportamentos conhecidos
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Requisições inválidas retornam 404 e são tratadas com um alert informando que o repositório não foi encontrado.
+- A aplicação não faz persistência (ao recarregar a página a lista é perdida).
+- Se você encontrar o erro `react-scripts` não reconhecido, rode `npm install` novamente (a versão foi ajustada no `package.json`).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Arquivos importantes
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `src/pages/App.js` — lógica principal e estado da lista de repositórios.
+- `src/components/ItemRepo` — visualização de cada repositório e botão de remoção.
+- `src/components/Input` — input controlado para receber `owner/repo`.
+- `src/services/api.js` — instância axios para chamadas ao GitHub.
+- `src/styles.js` — estilos globais com `styled-components`.
 
-## Learn More
+## Melhorias sugeridas
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Persistir a lista no localStorage.
+- Adicionar feedback visual (loading / toasts) ao invés de alert().
+- Validar melhor o formato do owner/repo (regEx) e mostrar mensagens inline.
+- Adicionar testes unitários para os componentes e para a função de busca.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Licença
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Projeto de estudo — sinta-se à vontade para copiar e adaptar.
